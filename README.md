@@ -5,7 +5,7 @@ Monitor de disponibilidade do agendamento público de selagem de celulares e sim
 ## Como a execução automática é disparada
 O agendamento periódico é feito externamente pelo cron-job.org, que chama a API oficial do GitHub para iniciar o workflow "Monitorar Bookings GRU - Automático" a cada 10 minutos.
 
-O workflow do GitHub usa somente workflow_dispatch. Isso evita depender do evento schedule nativo do GitHub, que não estava criando execuções neste repositório.
+O workflow do GitHub usa somente workflow_dispatch. Isso evita depender do evento schedule nativo do GitHub, que não estava criando execuções neste repositório. Os três monitores são executados em jobs independentes e paralelos; uma etapa final consolida os históricos do Booking e do BB RI.
 
 ## Configuração do monitor
 Em Settings > Secrets and variables > Actions, mantenha estes dois secrets:
@@ -35,7 +35,7 @@ A automação apenas notifica; não realiza reservas.
 
 ## Monitor de preços NVIDIA RTX 5070 Ti
 
-O mesmo disparo do cron-job.org executa também `price_monitor.py`, a cada 10 minutos.
+O mesmo disparo do cron-job.org inicia o job independente `price_monitor.py`, em paralelo aos monitores de Booking e BB RI, a cada 10 minutos.
 
 - Produto monitorado: NVIDIA GeForce RTX 5070 Ti (16 GB).
 - Limite: alerta somente para preço anunciado **inferior a R$ 8.000,00**.
@@ -62,14 +62,14 @@ A disponibilidade, o preço final, o vendedor, a condição do produto e o frete
 
 ## Monitor de Fatos Relevantes e Comunicados do Banco do Brasil
 
-O mesmo workflow acionado pelo cron-job.org também executa `ri_monitor.py`, consultando a página oficial:
+O mesmo disparo do cron-job.org inicia o job independente `ri_monitor.py`, em paralelo aos demais monitores, consultando a página oficial:
 https://ri.bb.com.br/publicacoes-e-comunicados/fatos-relevantes-comunicados-e-avisos/
 
 - Categorias: Fatos Relevantes e Comunicados ao Mercado.
 - Frequência: a cada 10 minutos, no mesmo disparo externo dos demais monitores.
 - Primeira execução: registra o acervo atualmente exibido como linha de base, sem enviar alertas retroativos.
 - Execuções seguintes: compara os documentos pelo link, identifica publicações inéditas e envia título, categoria, data e link no Telegram.
-- O histórico fica em `ri_state.json`, versionado pelo próprio workflow para evitar alertas duplicados entre execuções.
+- O histórico fica em `ri_state.json`; o job publica o arquivo como artefato e a etapa final de consolidação o versiona no repositório para evitar alertas duplicados entre execuções.
 - Se a página não responder ou a estrutura mudar, o passo do monitor RI registra uma advertência/falha própria, sem interromper os monitores de Booking e RTX.
 
 O monitor é somente informativo: não realiza operações nem toma decisões de investimento.
