@@ -66,11 +66,19 @@ jobs:
           path: price_state.json
           key: price-state-${{ github.run_id }}
 
+      - name: Verificar Fatos Relevantes e Comunicados do BB RI
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python ri_monitor.py
+
       - name: Salvar estado para evitar alertas repetidos
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state.json
+          if [ -f ri_state.json ]; then git add ri_state.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Atualiza estado do monitor"
             git fetch origin main
