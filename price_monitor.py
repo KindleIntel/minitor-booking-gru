@@ -234,12 +234,12 @@ def extract_pcfinder(page):
 def extract_direct_source(page, store, url):
     offers = []
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=50000)
+        page.goto(url, wait_until="domcontentloaded", timeout=25000)
         try:
-            page.wait_for_load_state("networkidle", timeout=12000)
+            page.wait_for_load_state("networkidle", timeout=5000)
         except PlaywrightTimeoutError:
             pass
-        page.wait_for_timeout(1800)
+        page.wait_for_timeout(1000)
         cards = extract_card_links(page)
         for item in cards:
             href = item.get("href") or ""
@@ -312,9 +312,9 @@ def main():
         page = browser.new_page(locale="pt-BR", timezone_id="America/Sao_Paulo")
 
         try:
-            page.goto(PCFINDER_URL, wait_until="domcontentloaded", timeout=50000)
+            page.goto(PCFINDER_URL, wait_until="domcontentloaded", timeout=25000)
             try:
-                page.wait_for_load_state("networkidle", timeout=15000)
+                page.wait_for_load_state("networkidle", timeout=6000)
             except PlaywrightTimeoutError:
                 pass
             page.wait_for_timeout(1800)
