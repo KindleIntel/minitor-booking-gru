@@ -36,7 +36,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-${{ github.job }}-v1
+          key: playwright-chromium-${{ runner.os }}-v1
 
       - name: Instalar Playwright
         run: |
@@ -49,7 +49,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-${{ github.job }}-v1
+          key: playwright-chromium-${{ runner.os }}-v1
 
       - name: Validar sintaxe do monitor Booking
         run: python -m py_compile monitor.py
@@ -86,7 +86,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-${{ github.job }}-v1
+          key: playwright-chromium-${{ runner.os }}-v1
 
       - name: Instalar Playwright
         run: |
@@ -99,7 +99,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-${{ github.job }}-v1
+          key: playwright-chromium-${{ runner.os }}-v1
 
       - name: Restaurar histórico de preços
         uses: actions/cache/restore@v4
@@ -142,7 +142,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-${{ github.job }}-v1
+          key: playwright-chromium-${{ runner.os }}-v1
 
       - name: Instalar Playwright
         run: |
@@ -155,7 +155,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-${{ github.job }}-v1
+          key: playwright-chromium-${{ runner.os }}-v1
 
       - name: Validar sintaxe do monitor RI
         run: python -m py_compile ri_monitor.py
