@@ -66,6 +66,9 @@ jobs:
           path: price_state.json
           key: price-state-${{ github.run_id }}
 
+      - name: Validar sintaxe do monitor RI
+        run: python -m py_compile ri_monitor.py
+
       - name: Verificar Fatos Relevantes e Comunicados do BB RI
         continue-on-error: true
         env:
