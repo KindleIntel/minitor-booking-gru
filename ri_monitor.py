@@ -155,7 +155,7 @@ def main():
             "last_check_utc": datetime.now(timezone.utc).isoformat(),
             "baseline_initialized": True,
         }
-        STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"RI_BASELINE_INITIALIZADO: {len(items)} publicações; nenhum alerta antigo enviado.")
         return
 
@@ -181,7 +181,7 @@ def main():
             lines.append(f"E mais {len(new_items) - 12} publicação(ões). Consulte a página oficial.")
         lines.extend(["Página oficial:", PAGE_URL])
         # Só atualiza o estado depois de o Telegram confirmar o recebimento.
-        telegram_notify("\\n".join(lines))
+        telegram_notify("\n".join(lines))
         print(f"RI_NOVAS_PUBLICACOES: {len(new_items)}; alerta enviado ao Telegram.")
     else:
         print("RI_SEM_NOVAS_PUBLICACOES")
@@ -192,7 +192,7 @@ def main():
         "last_check_utc": datetime.now(timezone.utc).isoformat(),
         "baseline_initialized": True,
     }
-    STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"RI_PUBLICACOES_MONITORADAS: {len(items)}; novas: {len(new_items)}")
 
 if __name__ == "__main__":
