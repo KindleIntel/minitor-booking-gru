@@ -5,7 +5,7 @@ Monitor de disponibilidade do agendamento público de selagem de celulares e sim
 ## Como a execução automática é disparada
 O agendamento periódico é feito externamente pelo cron-job.org, que chama a API oficial do GitHub para iniciar o workflow "Monitorar Bookings GRU - Automático" a cada 10 minutos.
 
-O workflow do GitHub usa somente workflow_dispatch. Isso evita depender do evento schedule nativo do GitHub, que não estava criando execuções neste repositório. Os três monitores são executados em jobs independentes e paralelos; uma etapa final consolida os históricos do Booking e do BB RI.
+O workflow do GitHub usa somente workflow_dispatch. Isso evita depender do evento schedule nativo do GitHub, que não estava criando execuções neste repositório. Os três monitores são executados em jobs independentes e paralelos; uma etapa final consolida os históricos do Booking e do BB RI. O Chromium do Playwright é guardado em cache compartilhado entre os jobs para reduzir downloads repetidos; a instalação tem limite de quatro minutos por job.
 
 ## Configuração do monitor
 Em Settings > Secrets and variables > Actions, mantenha estes dois secrets:
