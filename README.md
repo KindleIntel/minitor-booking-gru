@@ -60,5 +60,19 @@ O script tenta extrair o preço anunciado em cada cartão de produto e prioriza 
 
 A disponibilidade, o preço final, o vendedor, a condição do produto e o frete devem ser confirmados na página da loja antes da compra. Comparadores podem apresentar preço desatualizado ou link intermediário. A verificação atual filtra termos de produto usado/recondicionado, mas não consegue garantir automaticamente todos os detalhes de cada vendedor/marketplace.
 
+## Monitor de Fatos Relevantes e Comunicados do Banco do Brasil
+
+O mesmo workflow acionado pelo cron-job.org também executa `ri_monitor.py`, consultando a página oficial:
+https://ri.bb.com.br/publicacoes-e-comunicados/fatos-relevantes-comunicados-e-avisos/
+
+- Categorias: Fatos Relevantes e Comunicados ao Mercado.
+- Frequência: a cada 10 minutos, no mesmo disparo externo dos demais monitores.
+- Primeira execução: registra o acervo atualmente exibido como linha de base, sem enviar alertas retroativos.
+- Execuções seguintes: compara os documentos pelo link, identifica publicações inéditas e envia título, categoria, data e link no Telegram.
+- O histórico fica em `ri_state.json`, versionado pelo próprio workflow para evitar alertas duplicados entre execuções.
+- Se a página não responder ou a estrutura mudar, o passo do monitor RI registra uma advertência/falha própria, sem interromper os monitores de Booking e RTX.
+
+O monitor é somente informativo: não realiza operações nem toma decisões de investimento.
+
 ## Segurança
 O repositório é público; código, arquivos e logs do projeto são visíveis para qualquer pessoa. Os valores dos secrets do GitHub Actions não são exibidos quando usados corretamente. O Fine-grained token usado pelo cron-job.org deve ser restrito a este repositório e apenas à permissão Actions: Read and write.
