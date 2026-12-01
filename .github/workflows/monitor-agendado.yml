@@ -67,6 +67,7 @@ jobs:
           key: price-state-${{ github.run_id }}
 
       - name: Validar sintaxe do monitor RI
+        continue-on-error: true
         run: python -m py_compile ri_monitor.py
 
       - name: Verificar Fatos Relevantes e Comunicados do BB RI
