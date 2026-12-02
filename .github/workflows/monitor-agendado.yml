@@ -32,20 +32,75 @@ jobs:
         with:
           python-version: "3.12"
 
+name: Monitorar Bookings GRU - Automático
+run-name: Central de Monitoramento - ${{ inputs.origem || 'manual' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      origem:
+        description: Origem do disparo
+        required: false
+        default: manual
+        type: string
+
+permissions:
+  contents: write
+
+# Mantém apenas um ciclo completo por vez, inclusive na consolidação dos históricos.
+concurrency:
+  group: bookings-monitor
+  cancel-in-progress: false
+
+jobs:
+  booking:
+    name: Monitor Booking GRU
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Restaurar navegador Playwright em cache
+        id: playwright-cache
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-v1
 
-      - name: Instalar Playwright
+      - name: Instalar Playwright e validar Chromium
         run: |
           python -m pip install --upgrade pip
           pip install playwright
-          timeout 240s python -m playwright install --with-deps chromium
+          timeout 240s python -m playwright install chromium
+
+          # Só instala dependências do sistema se o Chromium não iniciar.
+          if ! python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              browser.close()
+          print("CHROMIUM_OK")
+          PY
+          then
+            echo "Chromium sem alguma dependência do sistema; instalando dependências."
+            timeout 180s python -m playwright install-deps chromium
+            python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              browser.close()
+          print("CHROMIUM_OK_APOS_DEPENDENCIAS")
+          PY
+          fi
 
       - name: Salvar navegador Playwright em cache
-        if: ${{ success() }}
+        if: ${{ success() && steps.playwright-cache.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@v4
         with:
           path: ~/.cache/ms-playwright
@@ -88,18 +143,32 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-v1
 
-      - name: Instalar Playwright
+      - name: Instalar Playwright e validar Chromium
         run: |
           python -m pip install --upgrade pip
           pip install playwright
-          timeout 240s python -m playwright install --with-deps chromium
+          timeout 240s python -m playwright install chromium
 
-      - name: Salvar navegador Playwright em cache
-        if: ${{ success() }}
-        uses: actions/cache/save@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-v1
+          # Só instala dependências do sistema se o Chromium não iniciar.
+          if ! python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              browser.close()
+          print("CHROMIUM_OK")
+          PY
+          then
+            echo "Chromium sem alguma dependência do sistema; instalando dependências."
+            timeout 180s python -m playwright install-deps chromium
+            python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              browser.close()
+          print("CHROMIUM_OK_APOS_DEPENDENCIAS")
+          PY
+          fi
+
 
       - name: Restaurar histórico de preços
         uses: actions/cache/restore@v4
@@ -144,18 +213,32 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-v1
 
-      - name: Instalar Playwright
+      - name: Instalar Playwright e validar Chromium
         run: |
           python -m pip install --upgrade pip
           pip install playwright
-          timeout 240s python -m playwright install --with-deps chromium
+          timeout 240s python -m playwright install chromium
 
-      - name: Salvar navegador Playwright em cache
-        if: ${{ success() }}
-        uses: actions/cache/save@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-v1
+          # Só instala dependências do sistema se o Chromium não iniciar.
+          if ! python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              browser.close()
+          print("CHROMIUM_OK")
+          PY
+          then
+            echo "Chromium sem alguma dependência do sistema; instalando dependências."
+            timeout 180s python -m playwright install-deps chromium
+            python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              browser.close()
+          print("CHROMIUM_OK_APOS_DEPENDENCIAS")
+          PY
+          fi
+
 
       - name: Validar sintaxe do monitor RI
         run: python -m py_compile ri_monitor.py
