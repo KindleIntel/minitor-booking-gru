@@ -32,40 +32,6 @@ jobs:
         with:
           python-version: "3.12"
 
-name: Monitorar Bookings GRU - Automático
-run-name: Central de Monitoramento - ${{ inputs.origem || 'manual' }}
-
-on:
-  workflow_dispatch:
-    inputs:
-      origem:
-        description: Origem do disparo
-        required: false
-        default: manual
-        type: string
-
-permissions:
-  contents: write
-
-# Mantém apenas um ciclo completo por vez, inclusive na consolidação dos históricos.
-concurrency:
-  group: bookings-monitor
-  cancel-in-progress: false
-
-jobs:
-  booking:
-    name: Monitor Booking GRU
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - name: Baixar repositório
-        uses: actions/checkout@v4
-
-      - name: Configurar Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
       - name: Restaurar navegador Playwright em cache
         id: playwright-cache
         uses: actions/cache/restore@v4
