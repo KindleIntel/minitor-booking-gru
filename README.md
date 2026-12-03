@@ -43,7 +43,7 @@ https://ri.bb.com.br/publicacoes-e-comunicados/fatos-relevantes-comunicados-e-av
 - Primeira execução: registra o acervo atualmente exibido como linha de base, sem enviar alertas retroativos.
 - Execuções seguintes: compara os documentos pelo link, identifica publicações inéditas e envia título, categoria, data e link no Telegram.
 - O histórico fica em `ri_state.json`; o job publica o arquivo como artefato e a etapa final de consolidação o versiona no repositório para evitar alertas duplicados entre execuções.
-- Se a página não responder ou a estrutura mudar, o passo do monitor RI registra uma advertência/falha própria, sem interromper os monitores de Booking e RTX.
+- Se a página não responder ou a estrutura mudar, o passo do monitor RI registra uma advertência/falha própria, sem interromper o monitor Booking.
 
 O monitor é somente informativo: não realiza operações nem toma decisões de investimento.
 
