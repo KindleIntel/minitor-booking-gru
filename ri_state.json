@@ -54,8 +54,9 @@
     "https://api.mziq.com/mzfilemanager/v2/d/5760dff3-15e1-4962-9e81-322a0b3d0bbd/9850075c-1fe3-6d41-7560-16a4dc812a29?origin=2",
     "https://filemanager-cdn.mziq.com/published/5760dff3-15e1-4962-9e81-322a0b3d0bbd/93e9976e-218e-41f4-b1ab-7d4b75ed21a6",
     "https://filemanager-cdn.mziq.com/published/5760dff3-15e1-4962-9e81-322a0b3d0bbd/8c68bf87-536d-4b19-929b-38fa78d144a0",
-    "https://api.mziq.com/mzfilemanager/v2/d/5760dff3-15e1-4962-9e81-322a0b3d0bbd/29fa8e78-57ff-37da-d2bf-cb34d190a372?origin=2"
+    "https://api.mziq.com/mzfilemanager/v2/d/5760dff3-15e1-4962-9e81-322a0b3d0bbd/29fa8e78-57ff-37da-d2bf-cb34d190a372?origin=2",
+    "https://filemanager-cdn.mziq.com/published/5760dff3-15e1-4962-9e81-322a0b3d0bbd/edb25392-42c7-428e-8e55-a67069d5afe0"
   ],
-  "last_check_utc": "2026-12-11T22:51:08.844156+00:00",
+  "last_check_utc": "2026-12-11T23:01:05.518007+00:00",
   "baseline_initialized": true
 }
