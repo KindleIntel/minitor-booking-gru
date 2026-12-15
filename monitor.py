@@ -24,7 +24,7 @@ def notify(message):
     chunks = []
     current = ""
     for line in message.splitlines():
-        candidate = f"{current}\\n{line}" if current else line
+        candidate = f"{current}\n{line}" if current else line
         if len(candidate) <= max_length:
             current = candidate
         else:
@@ -41,7 +41,7 @@ def notify(message):
 
     for index, chunk in enumerate(chunks, start=1):
         if len(chunks) > 1:
-            chunk = f"({index}/{len(chunks)})\\n{chunk}"
+            chunk = f"({index}/{len(chunks)})\n{chunk}"
         data = urllib.parse.urlencode({"chat_id": chat_id, "text": chunk}).encode()
         req = urllib.request.Request(
             f"https://api.telegram.org/bot{token}/sendMessage",
@@ -180,7 +180,7 @@ def main():
 
         for date_label in sorted(by_date):
             clean_date = re.sub(
-                r"\\.?\\s*Horários disponíveis:?\\s*$",
+                r"\.?\s*Horários disponíveis:?\s*$",
                 "",
                 date_label,
                 flags=re.IGNORECASE,
@@ -189,7 +189,7 @@ def main():
             lines.append(f"{clean_date}: {', '.join(times)}")
 
         lines.extend(["", "Abra o agendamento para reservar:", URL])
-        notify("\\n".join(lines))
+        notify("\n".join(lines))
 
     # Guarda somente o estado da última verificação concluída.
     # Se um horário desaparecer e voltar a abrir depois, poderá gerar novo alerta.
