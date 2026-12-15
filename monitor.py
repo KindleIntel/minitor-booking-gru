@@ -17,16 +17,47 @@ TIME_RE = re.compile(r"^(?:(?:[01]?\d|2[0-3]):[0-5]\d|(?:0?[1-9]|1[0-2]):[0-5]\d
 def notify(message):
     token = os.environ["TELEGRAM_BOT_TOKEN"]
     chat_id = os.environ["TELEGRAM_CHAT_ID"]
-    data = urllib.parse.urlencode({"chat_id": chat_id, "text": message}).encode()
-    req = urllib.request.Request(
-        f"https://api.telegram.org/bot{token}/sendMessage",
-        data=data,
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=20) as response:
-        result = json.loads(response.read().decode())
-    if not result.get("ok"):
-        raise RuntimeError("Telegram recusou o envio da mensagem")
+
+    # A API do Telegram limita mensagens de texto a 4096 caracteres.
+    # Divide por linhas, com margem de segurança, para preservar alertas grandes.
+    max_length = 3500
+    chunks = []
+    current = ""
+    for line in message.splitlines():
+        candidate = f"{current}\\n{line}" if current else line
+        if len(candidate) <= max_length:
+            current = candidate
+        else:
+            if current:
+                chunks.append(current)
+            if len(line) > max_length:
+                for start in range(0, len(line), max_length):
+                    chunks.append(line[start:start + max_length])
+                current = ""
+            else:
+                current = line
+    if current:
+        chunks.append(current)
+
+    for index, chunk in enumerate(chunks, start=1):
+        if len(chunks) > 1:
+            chunk = f"({index}/{len(chunks)})\\n{chunk}"
+        data = urllib.parse.urlencode({"chat_id": chat_id, "text": chunk}).encode()
+        req = urllib.request.Request(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            data=data,
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=20) as response:
+                result = json.loads(response.read().decode())
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")[:500]
+            raise RuntimeError(
+                f"Telegram HTTP {exc.code} ao enviar parte {index}/{len(chunks)}: {detail}"
+            ) from exc
+        if not result.get("ok"):
+            raise RuntimeError(f"Telegram recusou a parte {index}/{len(chunks)}: {result}")
 
 def visible_times(page):
     times = set()
@@ -141,10 +172,24 @@ def main():
             "Selagem de celulares e similares para acesso às áreas restritas",
             "",
         ]
+
+        # Agrupa os horários por dia para manter a mensagem compacta.
+        by_date = {}
         for item in new_items:
-            lines.append(f"{item['date']}: {item['time']}")
+            by_date.setdefault(item["date"], set()).add(item["time"])
+
+        for date_label in sorted(by_date):
+            clean_date = re.sub(
+                r"\\.?\\s*Horários disponíveis:?\\s*$",
+                "",
+                date_label,
+                flags=re.IGNORECASE,
+            ).strip()
+            times = sorted(by_date[date_label])
+            lines.append(f"{clean_date}: {', '.join(times)}")
+
         lines.extend(["", "Abra o agendamento para reservar:", URL])
-        notify("\n".join(lines))
+        notify("\\n".join(lines))
 
     # Guarda somente o estado da última verificação concluída.
     # Se um horário desaparecer e voltar a abrir depois, poderá gerar novo alerta.
