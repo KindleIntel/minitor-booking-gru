@@ -1,6 +1,5 @@
 {
   "seen": [
-    "Quarta-feira, Janeiro 13, 2027. Data selecionada - Horários disponíveis|10:10",
     "Quarta-feira, Janeiro 13, 2027. Data selecionada - Horários disponíveis|8:50",
     "Quarta-feira, Janeiro 13, 2027. Data selecionada - Horários disponíveis|9:00",
     "Quarta-feira, Janeiro 13, 2027. Data selecionada - Horários disponíveis|9:10",
@@ -24,7 +23,6 @@
     "Quinta-feira, Janeiro 14, 2027. Horários disponíveis|10:00",
     "Quinta-feira, Janeiro 14, 2027. Horários disponíveis|10:10",
     "Quinta-feira, Janeiro 14, 2027. Horários disponíveis|10:20",
-    "Quinta-feira, Janeiro 14, 2027. Horários disponíveis|10:30",
     "Quinta-feira, Janeiro 14, 2027. Horários disponíveis|10:40",
     "Quinta-feira, Janeiro 14, 2027. Horários disponíveis|10:50",
     "Quinta-feira, Janeiro 14, 2027. Horários disponíveis|8:30",
@@ -103,5 +101,5 @@
     "Terça-feira, Janeiro 19, 2027. Horários disponíveis|9:40",
     "Terça-feira, Janeiro 19, 2027. Horários disponíveis|9:50"
   ],
-  "last_check_utc": "2026-12-23T06:31:09.442548+00:00"
+  "last_check_utc": "2026-12-23T06:41:07.877559+00:00"
 }
